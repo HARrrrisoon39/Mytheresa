@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Grid ↔ List Toggle</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root { --gap: 16px; }
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; }
+    .toolbar { display:flex; justify-content: space-between; align-items:center; margin-bottom:16px; }
+    .toggle-btn { padding:8px 12px; border:1px solid #ccc; border-radius:8px; background:#fff; cursor:pointer; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--gap);
+      transition: grid-template-columns .2s ease;
+    }
+    .product { border:1px solid #eee; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .product h3 { margin:0; font-size:1rem; }
+    .product p { margin:0; color:#555; }
+    /* List mode */
+    .products.list {
+      display: block;
+    }
+    .products.list .product {
+      display:grid;
+      grid-template-columns: 120px 1fr auto;
+      align-items:center;
+      gap:12px;
+      margin-bottom: var(--gap);
+    }
+    /* .thumb { background:#f7f7f7; width:100%; aspect-ratio: 4/3; border-radius:10px; }
+    .products.list .thumb { width:120px; aspect-ratio:auto; height:80px; } */
+    .thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 10px;
+      object-fit: cover;  /* ensures images crop nicely */
+      background: #f7f7f7;
+    }
+    .products.list .thumb {
+      width: 120px;
+      height: 80px;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+    .price { font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Women’s Designer Dresses</h1>
+    <button id="viewToggle" class="toggle-btn" aria-pressed="false">Switch to List</button>
+  </div>
+
+  <section id="products" class="products" aria-label="Products">
+    <article class="product">
+      <img class="thumb" src="1.png" alt="">
+      <h3>Silk Midi Dress</h3>
+      <p class="price">€670.00</p>
+    </article>
+    <article class="product">
+      <img class="thumb" src="2.png" alt="">
+      <h3>Leather Ankle Boots</h3>
+      <p class="price">€710.00</p>
+    </article>
+    <article class="product">
+      <img class="thumb" src="3.png" alt="">
+      <h3>Cashmere Sweater</h3>
+      <p class="price">€320.00</p>
+    </article>
+  </section>
+
+  <script>
+    const productsEl = document.getElementById('products');
+    const btn = document.getElementById('viewToggle');
+
+    btn.addEventListener('click', () => {
+      const listMode = productsEl.classList.toggle('list');
+      btn.setAttribute('aria-pressed', String(listMode));
+      btn.textContent = listMode ? 'Switch to Grid' : 'Switch to List';
+    });
+  </script>
+</body>
+</html>

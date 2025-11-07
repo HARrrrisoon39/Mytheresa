@@ -1,0 +1,951 @@
+{
+    "exportFormatVersion": 2,
+    "exportTime": "2025-11-07 13:33:08",
+    "containerVersion": {
+        "path": "accounts/6322659695/containers/234489948/versions/0",
+        "accountId": "6322659695",
+        "containerId": "234489948",
+        "containerVersionId": "0",
+        "container": {
+            "path": "accounts/6322659695/containers/234489948",
+            "accountId": "6322659695",
+            "containerId": "234489948",
+            "name": "mytheresa-test",
+            "publicId": "GTM-K8PP5F4G",
+            "usageContext": [
+                "WEB"
+            ],
+            "fingerprint": "1762511083512",
+            "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/6322659695/containers/234489948/workspaces?apiLink=container",
+            "features": {
+                "supportUserPermissions": true,
+                "supportEnvironments": true,
+                "supportWorkspaces": true,
+                "supportGtagConfigs": false,
+                "supportBuiltInVariables": true,
+                "supportClients": false,
+                "supportFolders": true,
+                "supportTags": true,
+                "supportTemplates": true,
+                "supportTriggers": true,
+                "supportVariables": true,
+                "supportVersions": true,
+                "supportZones": true,
+                "supportTransformations": false
+            },
+            "tagIds": [
+                "GTM-K8PP5F4G"
+            ]
+        },
+        "tag": [
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "tagId": "3",
+                "name": "GA4 Configuration",
+                "type": "googtag",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "tagId",
+                        "value": "G-XXXXTEST"
+                    }
+                ],
+                "fingerprint": "1762511450262",
+                "firingTriggerId": [
+                    "2147479553",
+                    "2147479573"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "tagId": "25",
+                "name": "GA4 – page_view (DL)",
+                "type": "googtag",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "tagId",
+                        "value": "G-XXXXTEST"
+                    },
+                    {
+                        "type": "LIST",
+                        "key": "eventSettingsTable",
+                        "list": [
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "page_view"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - page.url}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "page_title"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - page.title}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "page_category"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - page.category}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "site_language"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - page.language}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "currency"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - page.currency}}"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventSettingsVariable",
+                        "value": "{{page_view}}"
+                    }
+                ],
+                "fingerprint": "1762514005452",
+                "firingTriggerId": [
+                    "21"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "tagId": "27",
+                "name": "GA4 – add_to_cart (DL)",
+                "type": "googtag",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "tagId",
+                        "value": "G-XXXXTEST"
+                    },
+                    {
+                        "type": "LIST",
+                        "key": "eventSettingsTable",
+                        "list": [
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "items"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{JS - GA4 Items (from products)}}"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventSettingsVariable",
+                        "value": "{{add_to_cart}}"
+                    }
+                ],
+                "fingerprint": "1762514829519",
+                "firingTriggerId": [
+                    "22"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "tagId": "29",
+                "name": "GA4 – purchase (DL)",
+                "type": "googtag",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "tagId",
+                        "value": "G-XXXXTEST"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventSettingsVariable",
+                        "value": "{{purchase}}"
+                    }
+                ],
+                "fingerprint": "1762514569526",
+                "firingTriggerId": [
+                    "23"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            }
+        ],
+        "trigger": [
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "triggerId": "21",
+                "name": "CE - page_view",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "page_view"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1762512734816"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "triggerId": "22",
+                "name": "CE - add_to_cart",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "add_to_cart"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1762512750971"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "triggerId": "23",
+                "name": "CE - purchase",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "purchase"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1762512773407"
+            }
+        ],
+        "variable": [
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "4",
+                "name": "DLV - page.url",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "page.url"
+                    }
+                ],
+                "fingerprint": "1762511773878",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "5",
+                "name": "DLV - page.title",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "page.title"
+                    }
+                ],
+                "fingerprint": "1762511792463",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "6",
+                "name": "DLV - page.category",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "page.category"
+                    }
+                ],
+                "fingerprint": "1762511824158",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "7",
+                "name": "DLV - page.language",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "page.language"
+                    }
+                ],
+                "fingerprint": "1762511906566",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "8",
+                "name": "DLV - page.currency",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "page.currency"
+                    }
+                ],
+                "fingerprint": "1762511921222",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "9",
+                "name": "DLV - product.id",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "product.id"
+                    }
+                ],
+                "fingerprint": "1762511950009",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "10",
+                "name": "DLV - product.name",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "product.name"
+                    }
+                ],
+                "fingerprint": "1762511969607",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "11",
+                "name": "DLV - product.brand",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "product.brand"
+                    }
+                ],
+                "fingerprint": "1762511988518",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "12",
+                "name": "DLV - product.category",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "product.category"
+                    }
+                ],
+                "fingerprint": "1762512004499",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "13",
+                "name": "DLV - product.price",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "product.price"
+                    }
+                ],
+                "fingerprint": "1762512019295",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "14",
+                "name": "DLV - product.quantity",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "product.quantity"
+                    }
+                ],
+                "fingerprint": "1762512034981",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "15",
+                "name": "DLV - product.currency",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "product.currency"
+                    }
+                ],
+                "fingerprint": "1762512050303",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "16",
+                "name": "DLV - transaction.id",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "transaction.id"
+                    }
+                ],
+                "fingerprint": "1762512074024",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "17",
+                "name": "DLV - transaction.total",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "transaction.total"
+                    }
+                ],
+                "fingerprint": "1762512098567",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "18",
+                "name": "DLV - transaction.currency",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "transaction.currency"
+                    }
+                ],
+                "fingerprint": "1762512184138",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "19",
+                "name": "DLV - products",
+                "type": "v",
+                "parameter": [
+                    {
+                        "type": "INTEGER",
+                        "key": "dataLayerVersion",
+                        "value": "2"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "setDefaultValue",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "name",
+                        "value": "products"
+                    }
+                ],
+                "fingerprint": "1762512206945",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "20",
+                "name": "JS - GA4 Items (from products)",
+                "type": "jsm",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "javascript",
+                        "value": "function() {\n  var prods = {{DLV - products}} || [];\n  return prods.map(function(p) {\n    return {\n      item_id: p.id,\n      item_name: p.name,\n      item_brand: p.brand,\n      item_category: p.category,\n      price: p.price,\n      quantity: p.quantity\n    };\n  });\n}\n"
+                    }
+                ],
+                "fingerprint": "1762512382431",
+                "formatValue": {}
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "24",
+                "name": "page_view",
+                "type": "gtes",
+                "fingerprint": "1762513899078"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "26",
+                "name": "add_to_cart",
+                "type": "gtes",
+                "parameter": [
+                    {
+                        "type": "LIST",
+                        "key": "eventSettingsTable",
+                        "list": [
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "currency"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - product.currency}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "value"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - product.price}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "items"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{JS - GA4 Items (from products)}}"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1762514390782"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "variableId": "28",
+                "name": "purchase",
+                "type": "gtes",
+                "parameter": [
+                    {
+                        "type": "LIST",
+                        "key": "eventSettingsTable",
+                        "list": [
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "transaction_id"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - transaction.id}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "value"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - transaction.total}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "currency"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - transaction.currency}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "items"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{JS - GA4 Items (from products)}}"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1762514557765"
+            }
+        ],
+        "builtInVariable": [
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "type": "PAGE_URL",
+                "name": "Page URL"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "type": "PAGE_HOSTNAME",
+                "name": "Page Hostname"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "type": "PAGE_PATH",
+                "name": "Page Path"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "type": "REFERRER",
+                "name": "Referrer"
+            },
+            {
+                "accountId": "6322659695",
+                "containerId": "234489948",
+                "type": "EVENT",
+                "name": "Event"
+            }
+        ],
+        "fingerprint": "1762522388834",
+        "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/6322659695/containers/234489948/versions/0?apiLink=version"
+    }
+}

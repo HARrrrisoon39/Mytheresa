@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Helper</title>
+</head>
+<body>
+  <h2>Check the Console for Output</h2>
+
+  <script>
+    class StockHelper {
+      constructor(sizesOnStockArray, isOutOfStock) {
+        this.sizes = Array.isArray(sizesOnStockArray) ? sizesOnStockArray : null;
+        this.isOutOfStock = Boolean(isOutOfStock);
+      }
+
+      /** Parse */
+      static parseEntry(entry) {
+        const [size, qtyStr, status] = String(entry).split('::');
+        return { size, qty: Number(qtyStr), status: String(status || '').toLowerCase() };
+      }
+
+      /** Score */
+      getStockLevelScore() {
+        if (!this.sizes || this.sizes.length === 0) return null;
+        if (this.isCompletelySoldOut()) return 0;
+
+        const parsed = this.sizes.map(StockHelper.parseEntry);
+        const total = parsed.length;
+        const soldoutCount = parsed.filter(e => e.status === 'soldout').length;
+        const lowCount = parsed.filter(e => e.status === 'low').length;
+
+        let score = 1 - (soldoutCount / total) - (0.5 * lowCount / total);
+        // Clamp to [0,1]
+        score = Math.max(0, Math.min(1, score));
+        return score;
+      }
+
+      /** Urgency if score < 0.5 */
+      shouldShowUrgencyMessage() {
+        const score = this.getStockLevelScore();
+        if (score === null) return false;
+        return score < 0.5;
+      }
+
+      /** Bonus*/
+      isCompletelySoldOut() {
+        if (this.isOutOfStock) return true;
+        if (!this.sizes || this.sizes.length === 0) return false;
+        const parsed = this.sizes.map(StockHelper.parseEntry);
+        return parsed.every(e => (e.qty === 0) || (e.status === 'soldout'));
+      }
+
+    }
+
+    const products = [
+      {
+        id: "P001",
+        name: "Leather Ankle Boots",
+        price: 450.00,
+        isOutOfStock: false,
+        sizesOnStockArray: ["36::0::soldout", "37::1::low", "38::3::available", "39::1::low"]
+      },
+      {
+        id: "P002",
+        name: "Cashmere Sweater",
+        price: 320.00,
+        isOutOfStock: false,
+        sizesOnStockArray: ["S::2::low", "M::5::available", "L::0::soldout"]
+      },
+      {
+        id: "P003",
+        name: "Quilted Jacket",
+        price: 890.00,
+        isOutOfStock: true,
+        sizesOnStockArray: ["S::0::soldout","M::0::soldout","L::0::soldout"]
+      },
+      {
+        id: "P004",
+        name: "Silk Midi Dress",
+        price: 670.00,
+        isOutOfStock: false,
+        sizesOnStockArray: ["XS::5::available","S::6::available","M::7::available","L::4::available"]
+      }
+    ];
+
+    for (const p of products) {
+      const helper = new StockHelper(p.sizesOnStockArray, p.isOutOfStock);
+      console.log(p.id, p.name, {
+        soldOut: helper.isCompletelySoldOut(),
+        score: helper.getStockLevelScore(),
+        urgency: helper.shouldShowUrgencyMessage()
+      });
+    }
+  </script>
+</body>
+</html>
